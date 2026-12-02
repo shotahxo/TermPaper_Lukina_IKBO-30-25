@@ -98,7 +98,9 @@ function updateStudy() {
 function clearResults() {
   [...byId('truth-body').rows].forEach(row => {
     row.className = '';
-    row.querySelector('.mark').textContent = '';
+    const mark = row.querySelector('.mark');
+    mark.textContent = '';
+    mark.removeAttribute('aria-label');
   });
   byId('status').textContent = '';
 }
@@ -192,7 +194,9 @@ byId('check').addEventListener('click', () => {
   if (results.includes('empty')) {
     rows.forEach((row, index) => {
       row.className = results[index] === 'empty' ? 'empty' : '';
-      row.querySelector('.mark').textContent = results[index] === 'empty' ? '?' : '';
+      const mark = row.querySelector('.mark');
+      mark.textContent = results[index] === 'empty' ? '?' : '';
+      if (results[index] === 'empty') mark.setAttribute('aria-label', 'Ответ отсутствует');
     });
     byId('status').textContent = 'Заполни все строки столбца F.';
     return;
