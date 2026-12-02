@@ -212,13 +212,6 @@ byId('check').addEventListener('click', () => {
     + (correct === rows.length ? 'Задание выполнено.' : 'Исправь отмеченные строки и повтори проверку.');
 });
 
-byId('reset').addEventListener('click', () => {
-  byId('truth-body').querySelectorAll('select').forEach(field => { field.value = ''; });
-  clearResults();
-  byId('hint').open = false;
-  byId('status').textContent = 'Ответы сброшены.';
-});
-
 function navigate() {
   const route = location.hash.slice(1);
   state.mode = ['study', 'practice'].includes(route) ? route : 'home';
