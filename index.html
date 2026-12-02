@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Булева практика</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="logic.js"></script>
+  <script defer src="tasks.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#home"><span aria-hidden="true">0 1</span> Булева практика</a>
+      <nav aria-label="Разделы тренажёра">
+        <a href="#home">Главная</a>
+        <a href="#study">Разбор</a>
+        <a href="#practice">Практика</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section id="home">
+      <div class="hero">
+        <div>
+          <h1>Булевы функции<br>на простых примерах</h1>
+          <p>Посмотри, как условия превращаются в 0 и 1. Затем заполни таблицу истинности самостоятельно.</p>
+          <a class="button" href="#practice">Начать практику</a>
+        </div>
+        <div class="hero-logic" aria-hidden="true">
+          <div class="hero-inputs"><span>1</span><span>0</span></div>
+          <div class="hero-gate">И</div>
+          <div class="hero-result">0</div>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h2>Разбор</h2>
+          <p>Переключай входы и смотри, как меняются сигналы на схеме и значение функции.</p>
+          <a href="#study">Открыть разбор</a>
+        </article>
+        <article class="card">
+          <h2>Практика</h2>
+          <p>Восемь задач от одной операции до сочетания нескольких. У каждой задачи есть подсказка.</p>
+          <a href="#practice">Открыть практику</a>
+        </article>
+      </div>
+    </section>
+    <section id="lesson" hidden>
+      <div class="lesson-header">
+        <div>
+          <h1 id="mode-title"></h1>
+          <p id="mode-description"></p>
+        </div>
+        <div class="chooser">
+          <label for="task-select">Учебная задача</label>
+          <select id="task-select"></select>
+        </div>
+      </div>
+      <div class="cards lesson-grid">
+        <article class="card">
+          <h2 id="task-title"></h2>
+          <p id="scene"></p>
+          <dl id="inputs"></dl>
+          <div class="formula" id="formula"></div>
+          <div id="switches" class="switches" aria-label="Переключатели входов"></div>
+          <div id="diagram" class="diagram"></div>
+        </article>
+        <article class="card table-card">
+          <h2>Таблица истинности</h2>
+          <p id="table-instruction"></p>
+          <table aria-label="Таблица истинности">
+            <thead id="truth-head"></thead>
+            <tbody id="truth-body"></tbody>
+          </table>
+          <div id="actions" hidden>
+            <div class="actions">
+              <button type="button" class="button" id="check">Проверить</button>
+              <button type="button" class="secondary" id="reset">Сбросить</button>
+            </div>
+            <details id="hint"><summary>Подсказка</summary><p id="hint-text"></p></details>
+          </div>
+          <p id="status" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+    </section>
+    <noscript>Для работы тренажёра включи JavaScript в браузере.</noscript>
+  </main>
+</body>
+</html>
